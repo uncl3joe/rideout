@@ -3,6 +3,16 @@
 Neueste Version oben. v14 und neuer sind exakt dokumentiert, v1 bis v13 sind
 die feature-genau rekonstruierte Aufbauphase (Okt/Nov 2026).
 
+## v44 – Discord-Connector (MCP) integriert
+- Der separate Discord-Connector ist jetzt Teil dieses Repos und Vercel-Projekts, also ein Repo und ein Deployment.
+- Neue MCP-Route unter `/api/discord/mcp`. Zugang über den Header `Authorization: Bearer <MCP_SECRET>`. Die Variante mit dem Schlüssel im Pfad wurde weggelassen.
+- Status und Schlüssel-Generator liegen jetzt im Backend im neuen Tab „Discord" (nur Inhaber), nicht mehr als öffentliche Startseite.
+- Connector-Code liegt in einem eigenen Ordner `lib/discord-connector/`, von TypeScript nach JavaScript portiert, damit das Repo einheitlich JS bleibt. Das Verhalten ist unverändert.
+- Neue Abhängigkeiten: `@modelcontextprotocol/sdk` und `zod`. In der `next.config` ist `serverExternalPackages` als `experimental.serverComponentsExternalPackages` übernommen (Schreibweise für Next 14).
+- Middleware: `/api/discord` ist ohne Login erreichbar, damit Claude den Connector aufrufen kann. Bestehende Seiten und die bestehenden Discord-Webhooks bleiben unverändert.
+- Kein SQL nötig.
+- Neue Vercel-Variablen: `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `MCP_SECRET`, optional `POST_USERNAME` und `POST_AVATAR_URL` (und optional `LOG_CHANNEL_ID`).
+
 ## v43 – Bieter-Check erweitert + Sperrfunktion
 - Neue Sperrliste: IC-Namen, Discord-Namen, IPs und Browser-Kennungen lassen sich sperren. Wer gesperrt ist, kann kein Gebot mehr abgeben (Prüfung serverseitig beim Bieten).
 - Die Sperrliste ist direkt im Bieter-Check: manuell sperren, Grund hinterlegen, und jederzeit wieder entsperren. Zusätzlich gibt es überall in der Auswertung „sperren"-Knöpfe direkt neben jedem Namen, Discord, jeder IP und jedem Browser.

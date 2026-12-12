@@ -20,6 +20,7 @@ import Regeln from '@/components/Regeln';
 import TeamAdmin from '@/components/TeamAdmin';
 import TauschAdmin from '@/components/TauschAdmin';
 import BieterCheck from '@/components/BieterCheck';
+import DiscordAdmin from '@/components/DiscordAdmin';
 import RegelnDoc from '@/components/RegelnDoc';
 import { getRulesStatus, acceptRules } from '@/app/rules-actions';
 
@@ -46,6 +47,7 @@ const NAV = [
   { v: 'teamseite', t: 'Team-Seite', ic: '🌐', grp: 'Geschäft', can: isLeitung },
   { v: 'katalog', t: 'Preise & Katalog', ic: '🏷️', grp: 'Admin', can: isInhaber },
   { v: 'abgleich', t: 'Abgleich', ic: '🔍', grp: 'Admin', can: isInhaber },
+  { v: 'discord', t: 'Discord', ic: '🤖', grp: 'Admin', can: isInhaber },
 ];
 
 const ROLE_LABEL = {
@@ -206,6 +208,7 @@ export default function Shell({ profile, services }) {
           {view === 'teamseite' && <TeamAdmin />}
           {view === 'tausch' && <TauschAdmin />}
           {view === 'bietercheck' && <BieterCheck />}
+          {view === 'discord' && <DiscordAdmin />}
         </main>
       </div>
 

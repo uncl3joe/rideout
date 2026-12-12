@@ -85,3 +85,24 @@ bearbeiten, löschen), Ausgaben, Verträge, Preise & Katalog.
 Ebenfalls live: öffentliche Homepage mit Fahrzeughandel (/shop), Aufträge-Tab
 mit Bearbeiten/Löschen, Provisions-Abrechnung, Kassenstand, rollenbasierte
 Leserechte (Mechaniker/Manager/WL/Inhaber).
+
+---
+
+## Discord-Connector (MCP)
+
+Verwaltet den Discord-Server über Claude. Die MCP-Adresse ist
+`/api/discord/mcp`, der Zugang läuft über den Header
+`Authorization: Bearer <MCP_SECRET>`. Status und Schlüssel-Generator liegen im
+Backend unter dem Tab **Discord** (nur Inhaber).
+
+Neue Umgebungsvariablen (Vercel → Settings → Environment Variables, alle geheim,
+ohne `NEXT_PUBLIC_`-Präfix):
+- `DISCORD_BOT_TOKEN` – Bot-Token aus dem Discord Developer Portal
+- `DISCORD_GUILD_ID` – ID des Discord-Servers
+- `MCP_SECRET` – geheimer Schlüssel (min. 24 Zeichen; im Discord-Tab erzeugbar)
+- `POST_USERNAME` – optional, Absendername für neu gepostete Nachrichten (Standard „Bennys")
+- `POST_AVATAR_URL` – optional, Absenderbild für neu gepostete Nachrichten
+- `LOG_CHANNEL_ID` – optional, fester Protokoll-Channel (sonst wird `#claude-log` automatisch angelegt)
+
+Nach dem Eintragen der Werte einmal neu deployen (Redeploy), damit sie greifen.
+Die bestehenden Discord-Webhooks bleiben davon unberührt.

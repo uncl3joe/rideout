@@ -46,7 +46,8 @@ export async function middleware(request) {
     path.startsWith('/team/') ||
     path === '/tausch' ||
     path.startsWith('/tausch/') ||
-    path.startsWith('/api/cron');
+    path.startsWith('/api/cron') ||
+    path.startsWith('/api/discord');
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
