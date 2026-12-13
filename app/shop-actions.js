@@ -1,6 +1,7 @@
 'use server';
 
 import { createAdminClient } from '@/lib/supabase/admin';
+import { postReservationMessage } from '@/lib/reservation-discord';
 
 // Öffentliche Reservierung (ohne Login). Läuft serverseitig mit vollen
 // Rechten, prüft aber streng: nur verfügbare Fahrzeuge, nur Reservierung anlegen
@@ -34,44 +35,11 @@ export async function reserveVehicle({ vehicleId, name, contact }) {
 
   await admin.from('vehicles').update({ status: 'reserviert' }).eq('id', vehicleId);
 
-  // Discord-Benachrichtigung (optional). Mit ?wait=true bekommen wir die
-  // Nachrichten-ID zurück, damit die Meldung beim Ablauf wieder gelöscht werden kann.
-  const hook = process.env.DISCORD_WEBHOOK_URL;
-  if (hook) {
-    try {
-      const fields = [
-        { name: 'Fahrzeug', value: String(veh.model || '—'), inline: true },
-        { name: 'Preis', value: Number(veh.price).toLocaleString('de-DE') + ' $', inline: true },
-        { name: 'Verkäufer', value: String(veh.seller_name || '—'), inline: true },
-        { name: 'Kunde', value: name, inline: true },
-        { name: 'Kontakt', value: contact, inline: true },
-      ];
-      if (expiresAt) fields.push({ name: 'Hinweis', value: 'Reservierung läuft in 24 h automatisch ab', inline: false });
-      const resp = await fetch(hook + '?wait=true', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          embeds: [
-            {
-              title: '🏎️ Neue Reservierung',
-              color: 0xff7a1a,
-              fields,
-              footer: { text: 'Ride Out Customs · Fahrzeughandel' },
-              timestamp: new Date().toISOString(),
-            },
-          ],
-        }),
-      });
-      if (resp.ok) {
-        const msg = await resp.json().catch(() => null);
-        if (msg && msg.id) {
-          await admin.from('reservations').update({ discord_message_id: String(msg.id) }).eq('id', res.id);
-        }
-      }
-    } catch {
-      /* Benachrichtigung ist optional – Reservierung bleibt trotzdem gültig */
-    }
-  }
+  // Discord-Meldung im Channel KFZ-Reservierungen (über den Bot, optional).
+  // Die Nachrichten-ID wird gespeichert, damit die Meldung beim Auflösen oder
+  // Ablauf wieder gelöscht werden kann. Schlägt sie fehl, bleibt die Reservierung gültig.
+  const mid = await postReservationMessage(veh, { name, contact, expiresAt });
+  if (mid) await admin.from('reservations').update({ discord_message_id: mid }).eq('id', res.id);
 
   return { ok: true, seller: veh.seller_name };
 }

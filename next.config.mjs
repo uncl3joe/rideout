@@ -8,5 +8,11 @@ const nextConfig = {
     // serverComponentsExternalPackages (ab Next 15: serverExternalPackages).
     serverComponentsExternalPackages: ['@modelcontextprotocol/sdk'],
   },
+  webpack: (config) => {
+    // Markdown-Dateien als Text einbauen: die CHANGELOG.md wird so beim Build
+    // Teil des Codes, und der Bot postet genau den Stand, der live ist.
+    config.module.rules.push({ test: /\.md$/i, type: 'asset/source' });
+    return config;
+  },
 };
 export default nextConfig;

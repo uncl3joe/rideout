@@ -105,4 +105,36 @@ ohne `NEXT_PUBLIC_`-Präfix):
 - `LOG_CHANNEL_ID` – optional, fester Protokoll-Channel (sonst wird `#claude-log` automatisch angelegt)
 
 Nach dem Eintragen der Werte einmal neu deployen (Redeploy), damit sie greifen.
-Die bestehenden Discord-Webhooks bleiben davon unberührt.
+
+---
+
+## Discord-Benachrichtigungen (über den Bot)
+
+Fahrzeughandel, Auktionen, Reservierungen und der Changelog posten ihre Meldungen
+über den Bot (`DISCORD_BOT_TOKEN`), nicht mehr über Webhooks:
+- Neues Fahrzeug → Channel NOX-Inventory
+- Auktion (Start, Erinnerungen, Ende) → Channel NOX-Live-Auctions
+- Reservierung → Channel KFZ-Reservierungen
+- Neue Version (Eintrag aus der CHANGELOG.md) → Channel Changelogs-Rechner
+
+Die Channel-IDs sind fest hinterlegt und lassen sich bei Bedarf überschreiben
+(optional): `DISCORD_SHOP_CHANNEL_ID`, `DISCORD_AUCTION_CHANNEL_ID`,
+`DISCORD_RESERVATION_CHANNEL_ID`, `DISCORD_CHANGELOG_CHANNEL_ID`. Die Rollen-Pings
+laufen weiter über `DISCORD_SHOP_ROLE_ID` und `DISCORD_AUCTION_ROLE_ID`. Als
+Absender erscheint der Bot mit seinem Namen und Bild aus dem Discord Developer Portal.
+
+### Changelog
+
+Die GitHub-Action **Changelog nach Discord** (`.github/workflows/changelog.yml`)
+startet bei jedem Upload, der die CHANGELOG.md ändert. Sie wartet, bis die neue
+Version auf Vercel live ist (höchstens 15 Minuten), und ruft dann
+`/api/cron/changelog` auf. Die Website postet den neuesten Eintrag über den Bot,
+jede Version nur einmal. Abgesichert ist das mit dem GitHub-Secret `CRON_SECRET`,
+das auch der Aufräum-Job nutzt. Falls es einmal nicht geklappt hat: in GitHub unter
+Actions → Changelog nach Discord → Run workflow neu starten.
+
+Die Action **Changelog Backfill** (nur von Hand) baut den Channel neu auf: Der Bot
+entfernt die bisherigen Changelog-Posts und postet alle Einträge der Reihe nach.
+
+Nicht mehr benötigt: in Vercel `DISCORD_SHOP_WEBHOOK`, `DISCORD_AUCTION_WEBHOOK` und
+`DISCORD_WEBHOOK_URL`, in GitHub das Secret `DISCORD_CHANGELOG_WEBHOOK`.

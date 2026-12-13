@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { requireLeitung } from '@/lib/guards';
 import { postVehicleMessage } from '@/lib/shop-discord';
 import { sweepPings } from '@/lib/discord-pings';
+import { deleteReservationMessage } from '@/lib/reservation-discord';
 
 // Objekt-Pfad aus einer öffentlichen Supabase-URL (Bucket "vehicles").
 function storagePathFromUrl(url) {
@@ -33,15 +34,9 @@ async function removeStorageImage(admin, url) {
   }
 }
 
-// Löscht die interne Discord-Reservierungsmeldung (falls vorhanden).
+// Löscht die interne Discord-Reservierungsmeldung (falls vorhanden), über den Bot.
 async function deleteReservationDiscord(messageId) {
-  const hook = process.env.DISCORD_WEBHOOK_URL;
-  if (!hook || !messageId) return;
-  try {
-    await fetch(hook + '/messages/' + messageId, { method: 'DELETE' });
-  } catch {
-    /* optional */
-  }
+  await deleteReservationMessage(messageId);
 }
 
 // Offene Reservierungen eines Fahrzeugs auflösen: Discord-Meldung löschen + Zeile entfernen.

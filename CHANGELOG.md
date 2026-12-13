@@ -3,6 +3,17 @@
 Neueste Version oben. v14 und neuer sind exakt dokumentiert, v1 bis v13 sind
 die feature-genau rekonstruierte Aufbauphase (Okt/Nov 2026).
 
+## v45 – Discord-Meldungen über den Bot statt Webhooks
+- Fahrzeughandel, Auktionen, Reservierungen und der Changelog posten ihre Discord-Meldungen jetzt über den Bot (`DISCORD_BOT_TOKEN`) statt über Webhooks.
+- Neues Fahrzeug → NOX-Inventory, Auktion (Start, Erinnerungen bei 2 h / 1 h / 15 min, Ende) → NOX-Live-Auctions, Reservierung → KFZ-Reservierungen, neue Version → Changelogs-Rechner.
+- Auch das automatische Aufräumen löscht jetzt über den Bot: 30-Minuten-Fenster, Verkauf, Auktionsende, abgelaufene 24h-Reservierungen sowie erledigte oder gelöschte Reservierungen. Der Bot kann dabei auch ältere, noch per Webhook gepostete Meldungen entfernen.
+- Changelog: Die GitHub-Action „Changelog nach Discord" wartet nach dem Upload, bis die neue Version auf Vercel live ist. Dann postet die Website den neuesten Eintrag über den Bot, jede Version nur einmal (auch wenn die Action doppelt läuft). Neue Route `/api/cron/changelog`, geschützt mit dem vorhandenen `CRON_SECRET`.
+- Die Action „Changelog Backfill" baut den Changelog-Channel bei Bedarf neu auf: alte Changelog-Posts raus, alle Einträge der Reihe nach rein.
+- Footer der Meldungen von „Ride Out Customs" auf „NOX" umgestellt.
+- Channel-IDs fest hinterlegt, optional per `DISCORD_SHOP_CHANNEL_ID`, `DISCORD_AUCTION_CHANNEL_ID`, `DISCORD_RESERVATION_CHANNEL_ID` und `DISCORD_CHANGELOG_CHANNEL_ID` überschreibbar. Rollen-Pings unverändert.
+- Nicht mehr gebraucht: die Vercel-Variablen `DISCORD_SHOP_WEBHOOK`, `DISCORD_AUCTION_WEBHOOK`, `DISCORD_WEBHOOK_URL` und das GitHub-Secret `DISCORD_CHANGELOG_WEBHOOK`.
+- Kein SQL nötig.
+
 ## v44 – Discord-Connector (MCP) integriert
 - Der separate Discord-Connector ist jetzt Teil dieses Repos und Vercel-Projekts, also ein Repo und ein Deployment.
 - Neue MCP-Route unter `/api/discord/mcp`. Zugang über den Header `Authorization: Bearer <MCP_SECRET>`. Die Variante mit dem Schlüssel im Pfad wurde weggelassen.
