@@ -161,3 +161,17 @@ Enzo Spada und Karl Moser. Katalog, Material pro Arbeitsschritt und
 Mitarbeiter-Regeln bleiben. Das Skript läuft nur einmal und bricht ohne Änderung ab,
 wenn die zwei Inhaber nicht eindeutig gefunden werden. Das Backup kann später mit
 `drop schema backup_roc cascade;` gelöscht werden.
+
+## Regeln & Rollen (Discord-Buttons)
+
+Im Discord-Tab postet „Regeln & Rollen posten" die Hausregeln mit Banner
+(`public/discord/regeln-rollen.jpg`) und drei Buttons in den Channel Regeln/Rollen:
+- **Regeln akzeptieren** gibt die Rolle Bürger/in (wird nie wieder weggenommen),
+- **Auktionen** schaltet die Rolle Live-Auktionen an und ab,
+- **Fahrzeughandel** schaltet die Rolle Fahrzeughandel an und ab.
+
+Discord schickt jeden Klick an `/api/discord/interactions`. Die Route prüft die
+Signatur mit dem öffentlichen Schlüssel der Discord-App (holt ihn selbst von Discord,
+optional per `DISCORD_PUBLIC_KEY`). Die Adresse trägt der Knopf beim ersten Posten
+selbst bei Discord ein. Text und Buttons stehen in `lib/discord-rules.js`, die
+Rollen-IDs in `lib/discord-bot.js`. Gepingt wird nur, wer die jeweilige Rolle hat.

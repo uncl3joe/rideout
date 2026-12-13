@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getDiscordStatus } from '@/app/discord-actions';
+import { getDiscordStatus, postRulesMessage } from '@/app/discord-actions';
 
 // Zeichen fuer den Schluessel (ohne leicht verwechselbare wie 0/O, 1/l/I).
 const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -24,6 +24,8 @@ export default function DiscordAdmin() {
   const [endpoint, setEndpoint] = useState('/api/discord/mcp');
   const [secret, setSecret] = useState('');
   const [msg, setMsg] = useState('');
+  const [rules, setRules] = useState(null);
+  const [posting, setPosting] = useState(false);
 
   function flash(m) { setMsg(m); setTimeout(() => setMsg(''), 2500); }
 
@@ -37,6 +39,14 @@ export default function DiscordAdmin() {
     load();
     try { setEndpoint(window.location.origin + '/api/discord/mcp'); } catch { /* SSR */ }
   }, []);
+
+  async function postRules() {
+    setPosting(true); setRules(null);
+    const res = await postRulesMessage();
+    setPosting(false);
+    setRules(res);
+    if (res.ok) load();
+  }
 
   function generate() {
     const bytes = new Uint8Array(40);
@@ -76,12 +86,35 @@ export default function DiscordAdmin() {
               <StatusRow ok={status.guildSet} label="DISCORD_GUILD_ID" detail={status.guildSet ? 'gesetzt' : 'fehlt oder ungültig'} />
               <StatusRow ok={status.secretSet} label="MCP_SECRET" detail={status.secretSet ? 'gesetzt' : `fehlt oder kürzer als ${status.minSecret} Zeichen`} />
               <StatusRow ok={status.connection.ok} label="Verbindung zu Discord" detail={status.connection.text} />
+              {status.buttons && <StatusRow ok={status.buttons.ok} label="Buttons (Regeln & Rollen)" detail={status.buttons.text} />}
               <p style={{ marginTop: 10, marginBottom: 0 }}>
                 {status.ready
                   ? <span style={{ color: 'var(--good)', fontWeight: 600 }}>Alles bereit.</span>
                   : <span style={{ color: 'var(--warn)', fontWeight: 600 }}>Noch nicht fertig eingerichtet – siehe unten.</span>}
               </p>
             </>
+          )}
+        </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: 18 }}>
+        <div className="hd"><h2>Regeln &amp; Rollen</h2></div>
+        <div className="bd">
+          <p style={{ marginTop: 0 }}>
+            Postet die Hausregeln mit Banner und den Buttons „Regeln akzeptieren“, „Auktionen“ und „Fahrzeughandel“ in den
+            Channel Regeln/Rollen. Steht die Nachricht schon dort, wird sie aktualisiert. Beim ersten Mal trägt der Bot außerdem
+            die Adresse für die Button-Klicks bei Discord ein.
+          </p>
+          <button className="btn prim" onClick={postRules} disabled={posting}>{posting ? 'Poste …' : 'Regeln & Rollen posten'}</button>
+          {rules && (
+            rules.ok ? (
+              <p style={{ marginBottom: 0, color: 'var(--good)', fontWeight: 600 }}>
+                {rules.action === 'updated' ? 'Aktualisiert.' : 'Gepostet.'}{' '}
+                <a href={rules.link} target="_blank" rel="noreferrer" style={{ color: 'var(--good)' }}>In Discord ansehen</a>
+              </p>
+            ) : (
+              <p style={{ marginBottom: 0, color: 'var(--bad)' }}>{rules.error}</p>
+            )
           )}
         </div>
       </div>

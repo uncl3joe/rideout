@@ -4,6 +4,11 @@ import { NextResponse } from 'next/server';
 // Erneuert bei jeder Anfrage die Supabase-Session (Cookies) und schützt
 // die App: wer nicht eingeloggt ist, landet auf /login.
 export async function middleware(request) {
+  // Discord- und Zeitplan-Routen prüfen ihre Schlüssel selbst und brauchen
+  // keine Session. Das spart Zeit (Discord wartet bei Button-Klicks nur 3 s).
+  const p = request.nextUrl.pathname;
+  if (p.startsWith('/api/discord') || p.startsWith('/api/cron')) return NextResponse.next();
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -3,6 +3,15 @@
 Neueste Version oben. v14 und neuer sind exakt dokumentiert, v1 bis v13 sind
 die feature-genau rekonstruierte Aufbauphase (Okt/Nov 2026).
 
+## v47 – Regeln & Rollen mit Buttons
+- Neue Discord-Nachricht „Regeln & Rollen": Hausregeln wie früher (jetzt mit NOX Customs), das neue Banner und drei Buttons. „Regeln akzeptieren" gibt die Rolle Bürger/in, „Auktionen" und „Fahrzeughandel" schalten die Benachrichtigungen an und mit einem weiteren Klick wieder ab. Die Bestätigung sieht nur, wer geklickt hat.
+- Im Discord-Tab gibt es dafür den Knopf „Regeln & Rollen posten". Er postet die Nachricht oder aktualisiert sie und trägt beim ersten Mal die Adresse für die Button-Klicks selbst bei Discord ein, ohne Schritt im Developer Portal. Der Status zeigt, ob die Buttons aktiv sind.
+- Neue Route `/api/discord/interactions`: nimmt die Klicks von Discord an und prüft jede Anfrage mit der Signatur der Discord-App.
+- Pings gehen fest an die NOX-Rollen: neues Fahrzeug an Fahrzeughandel, Auktionen (Start, Erinnerungen, Ende) an Live-Auktionen. Die Vercel-Variablen `DISCORD_SHOP_ROLE_ID` und `DISCORD_AUCTION_ROLE_ID` werden nicht mehr gebraucht.
+- Der Discord-Connector zeigt in der Server-Übersicht bei privaten Channels, welche Rollen sie sehen dürfen.
+- Discord- und Zeitplan-Routen überspringen die Login-Prüfung. Das macht sie schneller, Discord wartet bei Klicks nur 3 Sekunden.
+- Kein SQL nötig.
+
 ## v46 – Neustart als NOX Customs
 - Neuer Name: Aus „Ride Out Customs" wird überall „NOX Customs", aus „ROC" wird „NOX" (Seitentitel, Startseite, Team, Fahrzeugmarkt, Auktion, Tauschbörse, Login und Terminal). Die Texte selbst sind unverändert.
 - Neues Logo, freigestellt, damit das Leuchten auf dem dunklen Hintergrund sauber wirkt. Dazu ein Tab-Symbol im Browser und ein Symbol für den Handy-Homescreen.
