@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Ride Out Customs – Werkstatt-Terminal',
-  description: 'Internes Werkstatt-Terminal für Ride Out Customs',
+  title: 'NOX Customs – Werkstatt-Terminal',
+  description: 'Internes Werkstatt-Terminal für NOX Customs',
 };
 
 export default function RootLayout({ children }) {

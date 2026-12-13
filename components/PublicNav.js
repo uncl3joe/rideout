@@ -14,8 +14,8 @@ export default function PublicNav({ active }) {
     <nav className="pub-nav">
       <Link className="pub-brand" href="/">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Ride Out Customs" />
-        <span className="pub-wm">Ride Out Customs</span>
+        <img src="/logo.png" alt="NOX Customs" />
+        <span className="pub-wm">NOX Customs</span>
       </Link>
       <div className="pub-links">
         {ITEMS.map(([k, t, h]) => (

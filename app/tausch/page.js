@@ -4,7 +4,7 @@ import Tausch from '@/components/Tausch';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Tauschbörse · Ride Out Customs',
+  title: 'Tauschbörse · NOX Customs',
   description: 'Auto gegen Auto: Biete dein Fahrzeug und finde deinen Tausch, direkt mit anderen.',
 };
 

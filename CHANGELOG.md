@@ -1,7 +1,17 @@
-# Ride Out Customs – Changelog
+# NOX Customs – Changelog
 
 Neueste Version oben. v14 und neuer sind exakt dokumentiert, v1 bis v13 sind
 die feature-genau rekonstruierte Aufbauphase (Okt/Nov 2026).
+
+## v46 – Neustart als NOX Customs
+- Neuer Name: Aus „Ride Out Customs" wird überall „NOX Customs", aus „ROC" wird „NOX" (Seitentitel, Startseite, Team, Fahrzeugmarkt, Auktion, Tauschbörse, Login und Terminal). Die Texte selbst sind unverändert.
+- Neues Logo, freigestellt, damit das Leuchten auf dem dunklen Hintergrund sauber wirkt. Dazu ein Tab-Symbol im Browser und ein Symbol für den Handy-Homescreen.
+- Farben ans Logo angepasst: Neon-Grün statt Orange, Gelb statt Blau, dunkle Schrift auf grünen und gelben Flächen. Der Ton „Orange" der Regel-Karten bleibt orange, damit bestehende Regeln ihre Bedeutung behalten. Discord-Meldungen bekommen einen grünen Farbstreifen.
+- Neue Adresse: nox-customs.vercel.app. Links in den Discord-Meldungen und die GitHub-Actions (Aufräum-Job, Changelog) nutzen die neue Adresse, die alte funktioniert weiter.
+- Daten-Neustart mit update20.sql: sichert alle Tabellen in den Bereich „backup_roc" und löscht danach alle Arbeitsdaten und alle Benutzer außer Enzo Spada und Karl Moser (beide Inhaber). Katalog, Material pro Arbeitsschritt und Mitarbeiter-Regeln bleiben. Das Skript bricht ab, ohne etwas zu ändern, wenn die zwei nicht eindeutig gefunden werden oder es schon einmal gelaufen ist.
+- Neuer Tab „Wartung" (nur Inhaber): „Aufräumen" zeigt erst eine Vorschau und löscht dann Fotos, die zu nichts mehr gehören, und Logins ohne Mitarbeiterprofil. Fotos, die jünger als eine Stunde sind, und der eigene Login bleiben immer.
+- Interne Reste umbenannt: Standard-Absender des Connectors „NOX", Paketname nox-customs.
+- Neues SQL: update20.sql. Reihenfolge: zuerst die neue Adresse in Vercel eintragen, dann das SQL ausführen, dann die Dateien hochladen.
 
 ## v45 – Discord-Meldungen über den Bot statt Webhooks
 - Fahrzeughandel, Auktionen, Reservierungen und der Changelog posten ihre Discord-Meldungen jetzt über den Bot (`DISCORD_BOT_TOKEN`) statt über Webhooks.

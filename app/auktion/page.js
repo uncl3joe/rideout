@@ -5,8 +5,8 @@ import PublicNav from '@/components/PublicNav';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Ride Out Customs – Auktionen',
-  description: 'Live-Auktionen von Ride Out Customs',
+  title: 'NOX Customs – Auktionen',
+  description: 'Live-Auktionen von NOX Customs',
 };
 
 // Öffentliche Auktionsseite (ohne Login). Liest anonym per RLS; der Rest

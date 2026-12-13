@@ -135,7 +135,7 @@ export default function Mitarbeiter({ role, myId }) {
           <div className="bd">
             <div className="fields" style={{ gridTemplateColumns: '1.2fr 1.4fr 1fr 1fr auto', marginTop: 0, alignItems: 'end' }}>
               <div className="field"><label>Name</label><input value={nf.name} onChange={(e) => setNf({ ...nf, name: e.target.value })} placeholder="Vor- und Nachname" /></div>
-              <div className="field"><label>E-Mail (Login)</label><input type="email" value={nf.email} onChange={(e) => setNf({ ...nf, email: e.target.value })} placeholder="name@roc.at" /></div>
+              <div className="field"><label>E-Mail (Login)</label><input type="email" value={nf.email} onChange={(e) => setNf({ ...nf, email: e.target.value })} placeholder="name@nox.at" /></div>
               <div className="field"><label>Passwort</label><input value={nf.password} onChange={(e) => setNf({ ...nf, password: e.target.value })} placeholder="min. 6 Zeichen" /></div>
               <div className="field"><label>Rang</label>
                 <select value={nf.role} onChange={(e) => setNf({ ...nf, role: e.target.value })}>

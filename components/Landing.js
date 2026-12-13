@@ -55,15 +55,15 @@ export default function Landing({ vehicleCount = 0, auctionLive = false }) {
           <div className="pub-ftop"><span className="pub-lab">Team</span>
             <span className="pub-fic"><svg width="22" height="22" viewBox="0 0 24 24" {...SI}><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0" /><path d="M16 5.5a3 3 0 0 1 0 5M21 20a6 6 0 0 0-5-5.9" /></svg></span>
           </div>
-          <h3>Die Crew von ROC</h3>
-          <p>Werkstatt, Tuning und Handel. Lern die Leute hinter Ride Out Customs kennen.</p>
+          <h3>Die Crew von NOX</h3>
+          <p>Werkstatt, Tuning und Handel. Lern die Leute hinter NOX Customs kennen.</p>
         </Link>
       </section>
 
       <footer className="pub-foot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Ride Out Customs" />
-        <div className="t">Ride Out Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
+        <img src="/logo.png" alt="NOX Customs" />
+        <div className="t">NOX Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
       </footer>
     </>
   );

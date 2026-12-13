@@ -4,8 +4,8 @@ import Team from '@/components/Team';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Team · Ride Out Customs',
-  description: 'Die Crew hinter Ride Out Customs: Werkstatt, Tuning und Fahrzeughandel.',
+  title: 'Team · NOX Customs',
+  description: 'Die Crew hinter NOX Customs: Werkstatt, Tuning und Fahrzeughandel.',
 };
 
 // Oeffentliche Team-Seite. Liest die oeffentliche Ansicht public_team (nur Name,

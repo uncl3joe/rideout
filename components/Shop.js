@@ -95,8 +95,8 @@ export default function Shop({ vehicles }) {
 
       <div className="shop-wrap">
         {blocked && (
-          <div style={{ background: 'rgba(255,122,26,.12)', border: '1px solid #ff7a1a', borderRadius: 12, padding: '14px 16px', marginBottom: 16, color: '#ffce9e', fontSize: 14 }}>
-            <b style={{ color: '#ff7a1a' }}>Du hast schon eine offene Reservierung für {blocked.model}.</b>
+          <div style={{ background: 'rgba(142,232,83,.12)', border: '1px solid #8ee853', borderRadius: 12, padding: '14px 16px', marginBottom: 16, color: '#d6f7bd', fontSize: 14 }}>
+            <b style={{ color: '#8ee853' }}>Du hast schon eine offene Reservierung für {blocked.model}.</b>
             <br />
             Du kannst erst wieder ein Fahrzeug reservieren, wenn diese abgeschlossen ist.
           </div>
@@ -134,7 +134,7 @@ export default function Shop({ vehicles }) {
         )}
       </div>
 
-      <footer className="shop-foot">Ride Out Customs · Fahrzeugangebote</footer>
+      <footer className="shop-foot">NOX Customs · Fahrzeugangebote</footer>
 
       {detail && (
         <div className="modal-backdrop" onClick={() => setDetail(null)}>
@@ -154,7 +154,7 @@ export default function Shop({ vehicles }) {
               <div className="lb-seller">Verkäufer: {detail.seller_name || '—'}</div>
               <div style={{ marginTop: 10 }}>{badge(detail)}</div>
               {statusOf(detail) === 'verfuegbar' && detail.reserve_24h && (
-                <div style={{ marginTop: 10, fontSize: 12.5, color: '#ff7a1a', fontWeight: 600 }}>
+                <div style={{ marginTop: 10, fontSize: 12.5, color: '#8ee853', fontWeight: 600 }}>
                   ⏳ Dieses Fahrzeug wird nur 24 Stunden reserviert.
                 </div>
               )}
@@ -178,7 +178,7 @@ export default function Shop({ vehicles }) {
         <div className="modal-backdrop" onClick={() => setReserve(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3>{reserve.model} reservieren</h3>
-            <p style={{ color: reserve.reserve_24h ? '#ff7a1a' : 'var(--mut)', fontSize: 13, marginTop: 0 }}>
+            <p style={{ color: reserve.reserve_24h ? '#8ee853' : 'var(--mut)', fontSize: 13, marginTop: 0 }}>
               {reserve.reserve_24h
                 ? 'Achtung: Dieses Fahrzeug wird nur 24 Stunden reserviert. Danach wird es automatisch wieder freigegeben. Der Verkäufer meldet sich bei dir.'
                 : 'Für dich reserviert, der Verkäufer meldet sich bei dir.'}

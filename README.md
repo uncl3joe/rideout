@@ -1,4 +1,4 @@
-# Ride Out Customs – Werkstatt-App
+# NOX Customs – Werkstatt-App
 
 Next.js + Supabase. Phase 1: Login, rollenbasierte Oberfläche und das Terminal
 (Rechner), das den Katalog aus deiner Supabase-Datenbank lädt und Aufträge speichert.
@@ -100,7 +100,7 @@ ohne `NEXT_PUBLIC_`-Präfix):
 - `DISCORD_BOT_TOKEN` – Bot-Token aus dem Discord Developer Portal
 - `DISCORD_GUILD_ID` – ID des Discord-Servers
 - `MCP_SECRET` – geheimer Schlüssel (min. 24 Zeichen; im Discord-Tab erzeugbar)
-- `POST_USERNAME` – optional, Absendername für neu gepostete Nachrichten (Standard „Bennys")
+- `POST_USERNAME` – optional, Absendername für neu gepostete Nachrichten (Standard „NOX")
 - `POST_AVATAR_URL` – optional, Absenderbild für neu gepostete Nachrichten
 - `LOG_CHANNEL_ID` – optional, fester Protokoll-Channel (sonst wird `#claude-log` automatisch angelegt)
 
@@ -122,6 +122,8 @@ Die Channel-IDs sind fest hinterlegt und lassen sich bei Bedarf überschreiben
 `DISCORD_RESERVATION_CHANNEL_ID`, `DISCORD_CHANGELOG_CHANNEL_ID`. Die Rollen-Pings
 laufen weiter über `DISCORD_SHOP_ROLE_ID` und `DISCORD_AUCTION_ROLE_ID`. Als
 Absender erscheint der Bot mit seinem Namen und Bild aus dem Discord Developer Portal.
+Links in den Meldungen zeigen auf https://nox-customs.vercel.app (optional per
+`SITE_URL` überschreibbar). Die GitHub-Actions rufen dieselbe Adresse auf.
 
 ### Changelog
 
@@ -138,3 +140,24 @@ entfernt die bisherigen Changelog-Posts und postet alle Einträge der Reihe nach
 
 Nicht mehr benötigt: in Vercel `DISCORD_SHOP_WEBHOOK`, `DISCORD_AUCTION_WEBHOOK` und
 `DISCORD_WEBHOOK_URL`, in GitHub das Secret `DISCORD_CHANGELOG_WEBHOOK`.
+
+---
+
+## Wartung (nur Inhaber)
+
+Im Backend gibt es den Tab **Wartung**. „Aufräumen" zeigt zuerst eine Vorschau und
+löscht dann:
+- Fotos im Speicher, die zu keinem Fahrzeug, keiner Auktion, keinem Tausch-Inserat
+  und keinem Teamfoto mehr gehören (Fotos, die jünger als eine Stunde sind, bleiben),
+- Logins, zu denen es kein Mitarbeiterprofil mehr gibt (der eigene Login bleibt immer).
+
+Fotos lassen sich in Supabase nicht per SQL löschen, deshalb läuft das über die App.
+
+## Neustart als NOX (update20.sql, v46)
+
+`update20.sql` sichert alle Tabellen in den Bereich `backup_roc` (nicht über die
+Website erreichbar) und löscht danach alle Arbeitsdaten und alle Benutzer außer
+Enzo Spada und Karl Moser. Katalog, Material pro Arbeitsschritt und
+Mitarbeiter-Regeln bleiben. Das Skript läuft nur einmal und bricht ohne Änderung ab,
+wenn die zwei Inhaber nicht eindeutig gefunden werden. Das Backup kann später mit
+`drop schema backup_roc cascade;` gelöscht werden.

@@ -5,8 +5,8 @@ import PublicNav from '@/components/PublicNav';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Ride Out Customs – Fahrzeuge',
-  description: 'Fahrzeugangebote von Ride Out Customs',
+  title: 'NOX Customs – Fahrzeuge',
+  description: 'Fahrzeugangebote von NOX Customs',
 };
 
 // Öffentliche Kundenseite (ohne Login). Liest die Fahrzeuge anonym per RLS.

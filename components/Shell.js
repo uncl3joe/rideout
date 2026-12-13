@@ -21,6 +21,7 @@ import TeamAdmin from '@/components/TeamAdmin';
 import TauschAdmin from '@/components/TauschAdmin';
 import BieterCheck from '@/components/BieterCheck';
 import DiscordAdmin from '@/components/DiscordAdmin';
+import Wartung from '@/components/Wartung';
 import RegelnDoc from '@/components/RegelnDoc';
 import { getRulesStatus, acceptRules } from '@/app/rules-actions';
 
@@ -48,6 +49,7 @@ const NAV = [
   { v: 'katalog', t: 'Preise & Katalog', ic: '🏷️', grp: 'Admin', can: isInhaber },
   { v: 'abgleich', t: 'Abgleich', ic: '🔍', grp: 'Admin', can: isInhaber },
   { v: 'discord', t: 'Discord', ic: '🤖', grp: 'Admin', can: isInhaber },
+  { v: 'wartung', t: 'Wartung', ic: '🧹', grp: 'Admin', can: isInhaber },
 ];
 
 const ROLE_LABEL = {
@@ -149,7 +151,7 @@ export default function Shell({ profile, services }) {
       <header className="top">
         <div className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" className="brandlogo" alt="Ride Out Customs" />
+          <img src="/logo.png" className="brandlogo" alt="NOX Customs" />
           <div className="brandsub">Werkstatt-Terminal</div>
         </div>
         <div className="spacer" />
@@ -209,6 +211,7 @@ export default function Shell({ profile, services }) {
           {view === 'tausch' && <TauschAdmin />}
           {view === 'bietercheck' && <BieterCheck />}
           {view === 'discord' && <DiscordAdmin />}
+          {view === 'wartung' && <Wartung />}
         </main>
       </div>
 

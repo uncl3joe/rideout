@@ -200,7 +200,7 @@ export default function Auktion({ userId, myName }) {
                       ⌛ Abgelaufen, nicht abgeholt. Fahrzeug kann erneut versteigert werden.
                     </div>
                   ) : (
-                    <div style={{ margin: '0 0 10px', padding: '8px 12px', borderRadius: 8, background: 'rgba(255,122,26,.10)', border: '1px solid rgba(255,122,26,.4)', color: 'var(--mut)', fontSize: 13 }}>
+                    <div style={{ margin: '0 0 10px', padding: '8px 12px', borderRadius: 8, background: 'rgba(142,232,83,.10)', border: '1px solid rgba(142,232,83,.4)', color: 'var(--mut)', fontSize: 13 }}>
                       🕓 Abholfrist: <b style={{ color: 'var(--txt)' }}>{pu.text}</b>
                     </div>
                   )

@@ -22,8 +22,8 @@ export default function Team({ members = [] }) {
         <div className="pub-glow" />
         <div className="pub-hwrap">
           <div className="pub-ey">Unser Team</div>
-          <h1 className="pub-h2">Die Leute hinter <span className="o">ROC.</span></h1>
-          <p className="pub-lead">Werkstatt, Tuning und Fahrzeughandel. Das ist die Crew, die bei Ride Out Customs anpackt.</p>
+          <h1 className="pub-h2">Die Leute hinter <span className="o">NOX.</span></h1>
+          <p className="pub-lead">Werkstatt, Tuning und Fahrzeughandel. Das ist die Crew, die bei NOX Customs anpackt.</p>
         </div>
       </header>
 
@@ -54,8 +54,8 @@ export default function Team({ members = [] }) {
 
       <footer className="pub-foot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Ride Out Customs" />
-        <div className="t">Ride Out Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
+        <img src="/logo.png" alt="NOX Customs" />
+        <div className="t">NOX Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
       </footer>
     </>
   );

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { placeBid } from '@/app/auction-actions';
 
-const ORANGE = '#ff7a1a';
+const ACCENT = '#8ee853';
 const fmt = (n) => Math.round(n || 0).toLocaleString('de-DE') + ' $';
 // Anonyme, zufällige Browser-Kennung (bleibt im Browser gespeichert). Hilft dem
 // Bieter-Check, denselben Browser zu erkennen, auch bei wechselndem Namen.

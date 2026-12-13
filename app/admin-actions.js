@@ -101,7 +101,7 @@ export async function deleteMechanicPlaceholder({ id }) {
   // Original-Adresse frei) und dauerhaft sperren.
   let emailFreed = false;
   try {
-    const parked = 'ehemalig-' + id + '@former.rideout-customs.app';
+    const parked = 'ehemalig-' + id + '@former.nox-customs.app';
     const { error: eErr } = await admin.auth.admin.updateUserById(id, {
       email: parked,
       email_confirm: true,

@@ -4,8 +4,8 @@ import Landing from '@/components/Landing';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Ride Out Customs',
-  description: 'Werkstatt, Tuning und Fahrzeughandel bei Ride Out Customs. Kaufen, ersteigern oder tauschen.',
+  title: 'NOX Customs',
+  description: 'Werkstatt, Tuning und Fahrzeughandel bei NOX Customs. Kaufen, ersteigern oder tauschen.',
 };
 
 // Oeffentliche Startseite (ohne Login). Zeigt leichte Live-Infos (Bestand, Auktion).

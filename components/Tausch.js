@@ -96,8 +96,8 @@ export default function Tausch({ listings = [] }) {
 
       <footer className="pub-foot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Ride Out Customs" />
-        <div className="t">Ride Out Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
+        <img src="/logo.png" alt="NOX Customs" />
+        <div className="t">NOX Customs <span>· Werkstatt · Tuning · Fahrzeughandel</span></div>
       </footer>
     </>
   );
