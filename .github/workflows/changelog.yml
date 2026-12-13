@@ -1,7 +1,9 @@
 name: Changelog nach Discord
 
-# Postet den neuesten Changelog-Eintrag automatisch in einen Discord-Channel,
-# sobald die CHANGELOG.md geaendert und hochgeladen wurde.
+# Nach jedem Upload der CHANGELOG.md: wartet, bis die neue Version auf Vercel
+# live ist, und laesst dann die Website den neuesten Eintrag ueber den NOX-Bot
+# in den Changelog-Channel posten (jede Version nur einmal). Nutzt das
+# vorhandene Secret CRON_SECRET, ein Webhook wird nicht mehr gebraucht.
 on: { push: { branches: [ main ], paths: [ 'CHANGELOG.md' ] }, workflow_dispatch: {} }
 
 jobs:
@@ -10,29 +12,46 @@ jobs:
     steps:
       - name: Code holen
         uses: actions/checkout@v4
-      - name: Neuesten Eintrag posten
+      - name: Warten bis die Version live ist, dann posten
         env:
-          HOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          KEY: ${{ secrets.CRON_SECRET }}
+          SITE: https://rideout-kappa.vercel.app
         run: |
           node <<'SCRIPT'
           const fs = require('fs');
-          const hook = process.env.HOOK;
-          if (!hook) { console.log('Kein DISCORD_CHANGELOG_WEBHOOK gesetzt.'); process.exit(0); }
-          let md = '';
-          try { md = fs.readFileSync('CHANGELOG.md', 'utf8'); } catch (e) { console.log('Keine CHANGELOG.md.'); process.exit(0); }
-          const lines = md.split('\n');
-          let start = -1;
-          for (let i = 0; i < lines.length; i++) { if (/^##\s+v/i.test(lines[i])) { start = i; break; } }
-          if (start < 0) { console.log('Kein Versionsblock.'); process.exit(0); }
-          let end = lines.length;
-          for (let i = start + 1; i < lines.length; i++) { if (/^##\s+/.test(lines[i])) { end = i; break; } }
-          const header = lines[start].replace(/^##\s+/, '').trim();
-          let body = lines.slice(start + 1, end).join('\n').trim();
-          if (body.length > 3900) body = body.slice(0, 3900) + '\n…';
-          const embed = { title: '📋 Update ' + header, description: body || '(keine Details)', color: 0xff7a1a, footer: { text: 'Ride Out Customs' }, timestamp: new Date().toISOString() };
+          const key = process.env.KEY;
+          const site = (process.env.SITE || '').replace(/\/+$/, '');
+          const TRIES = Number(process.env.TRIES || 30);
+          const WAIT_MS = Number(process.env.WAIT_MS || 30000);
+          if (!key) { console.error('Das GitHub-Secret CRON_SECRET fehlt.'); process.exit(1); }
+          const head = fs.readFileSync('CHANGELOG.md', 'utf8').split('\n').find((l) => /^##\s+v\d/i.test(l));
+          if (!head) { console.log('Kein Versionsblock in der CHANGELOG.md.'); process.exit(0); }
+          const token = head.replace(/^##\s+/, '').match(/^v\d+(?:\s*[–-]\s*v\d+)?/i)[0];
+          const want = Math.max(...token.match(/\d+/g).map(Number));
+          console.log('Neue Version laut CHANGELOG.md: v' + want);
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           (async () => {
-          const r = await fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ embeds: [embed] }) });
-          if (!r.ok) { console.error('Discord-Fehler', r.status, await r.text().catch(() => '')); process.exit(1); }
-          console.log('Gepostet:', header);
+            for (let i = 1; i <= TRIES; i++) {
+              let status = 0;
+              let data = null;
+              try {
+                const r = await fetch(site + '/api/cron/changelog?key=' + encodeURIComponent(key), { method: 'POST' });
+                status = r.status;
+                data = await r.json().catch(() => null);
+              } catch (e) {
+                console.log('Versuch ' + i + ': Website nicht erreichbar (' + e.message + ')');
+              }
+              if (status === 401) { console.error('CRON_SECRET passt nicht zur Website.'); process.exit(1); }
+              if (data && typeof data.liveNum === 'number' && data.liveNum >= want) {
+                if (!data.ok) { console.error('Fehler beim Posten: ' + (data.error || 'unbekannt')); process.exit(1); }
+                if (data.posted) console.log('Gepostet: ' + data.live);
+                else console.log('Nichts zu tun: ' + (data.skipped || (data.live + ' steht schon im Channel.')));
+                process.exit(0);
+              }
+              console.log('Versuch ' + i + ': live ist noch ' + ((data && data.live) || 'die alte Version') + ', warte ...');
+              if (i < TRIES) await sleep(WAIT_MS);
+            }
+            console.error('v' + want + ' ist nach ' + Math.round((TRIES * WAIT_MS) / 60000) + ' Minuten noch nicht live, nichts gepostet. Die Action kann spaeter von Hand neu gestartet werden.');
+            process.exit(1);
           })();
           SCRIPT
