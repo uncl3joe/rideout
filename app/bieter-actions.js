@@ -1,14 +1,14 @@
 'use server';
 
 import { createAdminClient } from '@/lib/supabase/admin';
-import { requireLeitung } from '@/lib/guards';
+import { requireHandel } from '@/lib/guards';
 import { BAN_KINDS, normBanValue } from '@/lib/bans';
 
 // ---------------- Daten fuer den Bieter-Check (nur Leitung) ----------------
 // Liest alles serverseitig mit Service-Key, damit die Auswertung nicht von
 // RLS-Rechten im Browser abhaengt und die Sperrliste mitkommt.
 export async function getBieterData() {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Server ist nicht konfiguriert.' };
@@ -40,7 +40,7 @@ async function leitungName(admin, userId) {
 
 // ---------------- Sperre hinzufuegen ----------------
 export async function addBan({ kind, value, reason }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -62,7 +62,7 @@ export async function addBan({ kind, value, reason }) {
 
 // ---------------- Mehrere Sperren auf einmal (z. B. ganze Gruppe) ----------------
 export async function addBans({ items }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -90,7 +90,7 @@ export async function addBans({ items }) {
 
 // ---------------- Sperre aufheben ----------------
 export async function removeBan({ id }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };

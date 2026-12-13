@@ -3,6 +3,16 @@
 Neueste Version oben. v14 und neuer sind exakt dokumentiert, v1 bis v13 sind
 die feature-genau rekonstruierte Aufbauphase (Okt/Nov 2026).
 
+## v48 – Neue Rollen
+- Neue Ränge im Terminal: Stellv. Inhaber, Autohändler, Meister, Azubi und Eventmanager. Manager wird nicht mehr vergeben.
+- Leitungsebene sind Inhaber, Stellv. Inhaber und Werkstattleitung. Der Stellv. Inhaber sieht dasselbe wie die Werkstattleitung. Kassenstand, Ausgaben, Preise & Katalog, Abgleich, Discord, Wartung und das Verwalten der Mitarbeiter bleiben bei den Inhabern.
+- Der Autohändler sieht nur Autohandel, Auktion, Bieter-Check und Tauschbörse, dazu die Regeln. Nach dem Login landet er direkt im Autohandel.
+- Meister und Eventmanager haben die Rechte vom Mechaniker, der Azubi die vom Praktikanten.
+- Team-Seite, Mitarbeiter-Tab (Rang-Auswahl und Rechte-Tabelle) und die Rang-Abzeichen kennen die neuen Ränge. Wer was sehen darf, steht jetzt an einer Stelle (`lib/roles.js`) und gilt für Menü und Server-Prüfungen gleich.
+- Beim Bild-Austausch im Handel werden Team-Fotos nie mitgelöscht.
+- Discord-Connector: neue Werkzeuge zum Umsortieren von Rollen, zum Übernehmen der Channel-Rechte einer anderen Rolle und zum Löschen einer Rolle, alle mit Rückgängig. Rollen, die die Website braucht (Bürger/in und die Ping-Rollen), löscht er nicht.
+- Neues SQL: update21.sql. Zuerst das SQL ausführen, dann die Dateien hochladen.
+
 ## v47 – Regeln & Rollen mit Buttons
 - Neue Discord-Nachricht „Regeln & Rollen": Hausregeln wie früher (jetzt mit NOX Customs), das neue Banner und drei Buttons. „Regeln akzeptieren" gibt die Rolle Bürger/in, „Auktionen" und „Fahrzeughandel" schalten die Benachrichtigungen an und mit einem weiteren Klick wieder ab. Die Bestätigung sieht nur, wer geklickt hat.
 - Im Discord-Tab gibt es dafür den Knopf „Regeln & Rollen posten". Er postet die Nachricht oder aktualisiert sie und trägt beim ersten Mal die Adresse für die Button-Klicks selbst bei Discord ein, ohne Schritt im Developer Portal. Der Status zeigt, ob die Buttons aktiv sind.

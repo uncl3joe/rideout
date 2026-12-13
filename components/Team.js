@@ -4,10 +4,14 @@ import { initials, ROLE_LABEL } from '@/lib/format';
 // Reihenfolge und Gruppen-Überschriften der oeffentlichen Team-Seite.
 const GROUPS = [
   ['inhaber', 'Inhaber'],
+  ['stellv_inhaber', 'Stellv. Inhaber'],
   ['werkstattleitung', 'Werkstattleitung'],
-  ['manager', 'Manager'],
+  ['autohaendler', 'Autohändler'],
+  ['meister', 'Meister'],
   ['mechaniker', 'Mechaniker'],
+  ['azubi', 'Azubis'],
   ['praktikant', 'Praktikanten'],
+  ['eventmanager', 'Eventmanager'],
 ];
 
 export default function Team({ members = [] }) {

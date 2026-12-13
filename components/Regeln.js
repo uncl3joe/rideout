@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import RegelnDoc, { RULE_ICONS } from '@/components/RegelnDoc';
 import { getRulesStatus, acceptRules, saveRules, listAcceptances } from '@/app/rules-actions';
+import { ROLE_LABEL } from '@/lib/roles';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const ROLE = { praktikant: 'Praktikant', mechaniker: 'Mechaniker', manager: 'Manager', werkstattleitung: 'Werkstattleitung', inhaber: 'Inhaber' };
+const ROLE = ROLE_LABEL;
 const TONES = [['good', 'Grün'], ['hot', 'Orange'], ['warn', 'Gelb']];
 
 export default function Regeln() {

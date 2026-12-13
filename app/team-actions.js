@@ -3,7 +3,7 @@
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requireLeitung } from '@/lib/guards';
 
-// Sichtbarkeit auf der oeffentlichen Team-Seite setzen (Manager, WL, Inhaber).
+// Sichtbarkeit auf der oeffentlichen Team-Seite setzen (Leitungsebene).
 export async function setTeamVisibility({ profileId, show }) {
   const chk = await requireLeitung();
   if (chk.error) return { ok: false, error: chk.error };

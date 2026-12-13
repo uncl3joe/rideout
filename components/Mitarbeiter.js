@@ -108,16 +108,18 @@ export default function Mitarbeiter({ role, myId }) {
   }
 
   const rights = [
-    ['Eigenes Terminal', 'alle Ränge (inkl. Praktikant)'],
-    ['Übersicht, Aufträge, Statistik ansehen', 'Mechaniker, Manager, Werkstattleitung, Inhaber'],
-    ['Ausgaben / Reingewinn / Netto in der Übersicht', 'Manager, Werkstattleitung, Inhaber'],
-    ['Provisionen ansehen', 'Mechaniker (nur eigene), Manager, Werkstattleitung, Inhaber'],
-    ['Verträge & Autohandel ansehen', 'Manager, Werkstattleitung, Inhaber'],
+    ['Eigenes Terminal', 'alle Ränge außer Autohändler'],
+    ['Übersicht, Aufträge, Statistik ansehen', 'Mechaniker, Meister, Eventmanager, Werkstattleitung, Stellv. Inhaber, Inhaber'],
+    ['Ausgaben / Reingewinn / Netto in der Übersicht', 'Werkstattleitung, Stellv. Inhaber, Inhaber'],
+    ['Provisionen ansehen', 'Mechaniker, Meister, Eventmanager (nur eigene), Werkstattleitung, Stellv. Inhaber, Inhaber'],
+    ['Verträge, Mitarbeiter & Team-Seite ansehen', 'Werkstattleitung, Stellv. Inhaber, Inhaber'],
+    ['Autohandel, Auktion, Bieter-Check, Tauschbörse', 'Autohändler, Werkstattleitung, Stellv. Inhaber, Inhaber'],
     ['Aufträge / Ausgaben / Verträge bearbeiten', 'nur Inhaber'],
     ['Provisionen abrechnen (Bonus, ausbezahlt)', 'nur Inhaber'],
     ['Ausgaben & Kassenstand', 'nur Inhaber'],
     ['Mitarbeiter verwalten & Katalog', 'nur Inhaber'],
-    ['Praktikant', 'nur das eigene Terminal'],
+    ['Praktikant und Azubi', 'nur das eigene Terminal'],
+    ['Autohändler', 'nur Autohandel, Auktion, Bieter-Check und Tauschbörse'],
   ];
 
   const pct = (r) => (r === '' || r == null ? '' : Math.round(Number(r) * 100));

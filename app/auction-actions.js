@@ -1,7 +1,7 @@
 'use server';
 
 import { createAdminClient } from '@/lib/supabase/admin';
-import { requireLeitung } from '@/lib/guards';
+import { requireHandel } from '@/lib/guards';
 import { effectiveEndMs } from '@/lib/cleanup';
 import { postAuctionStart, finalizeAuctionMessages } from '@/lib/auction-discord';
 import { sweepPings } from '@/lib/discord-pings';
@@ -107,7 +107,7 @@ export async function placeBid({ auctionId, icName, discordName, amount, device 
 
 // ---------------- Backend (Leitung) ----------------
 export async function createAuction({ model, imageUrl, startPrice, minIncrement, endsAt, sellerId, customerName }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -157,7 +157,7 @@ export async function createAuction({ model, imageUrl, startPrice, minIncrement,
 }
 
 export async function endAuction({ auctionId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -180,7 +180,7 @@ export async function endAuction({ auctionId }) {
 }
 
 export async function deleteBid({ bidId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -213,7 +213,7 @@ export async function deleteBid({ bidId }) {
 }
 
 export async function deleteAuction({ auctionId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };

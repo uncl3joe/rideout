@@ -106,6 +106,11 @@ ohne `NEXT_PUBLIC_`-Präfix):
 
 Nach dem Eintragen der Werte einmal neu deployen (Redeploy), damit sie greifen.
 
+Für Rollen gibt es neben Anlegen und Umbenennen auch `move_roles` (Reihenfolge),
+`copy_role_permissions` (Channel-Rechte einer Rolle auf eine andere übernehmen) und
+`delete_role` (nur nach ausdrücklicher Bestätigung). Alles landet im Protokoll und
+lässt sich rückgängig machen.
+
 ---
 
 ## Discord-Benachrichtigungen (über den Bot)
@@ -175,3 +180,24 @@ Signatur mit dem öffentlichen Schlüssel der Discord-App (holt ihn selbst von D
 optional per `DISCORD_PUBLIC_KEY`). Die Adresse trägt der Knopf beim ersten Posten
 selbst bei Discord ein. Text und Buttons stehen in `lib/discord-rules.js`, die
 Rollen-IDs in `lib/discord-bot.js`. Gepingt wird nur, wer die jeweilige Rolle hat.
+
+---
+
+## Rollen im Terminal (update21.sql, v48)
+
+Ränge von oben nach unten: Inhaber, Stellv. Inhaber, Werkstattleitung, Autohändler,
+Meister, Mechaniker, Azubi, Praktikant. Dazu der Eventmanager als eigener Posten.
+Wer was sieht, steht in `lib/roles.js` (Menü und Server-Prüfungen nutzen dieselben Regeln):
+- **Inhaber:** alles.
+- **Stellv. Inhaber, Werkstattleitung** (Leitungsebene): Terminal, Übersicht, Aufträge,
+  Statistik, Mitarbeiter (ansehen), Provisionen, Verträge, Autohandel, Auktion,
+  Bieter-Check, Tauschbörse, Team-Seite.
+- **Autohändler:** nur Autohandel, Auktion, Bieter-Check, Tauschbörse (und die Regeln).
+- **Meister, Mechaniker, Eventmanager:** Terminal, Übersicht, Aufträge, Statistik,
+  eigene Provisionen.
+- **Azubi, Praktikant:** nur das eigene Terminal (und die Regeln).
+
+`update21.sql` legt die neuen Ränge in der Datenbank an und passt die Datenbank-Regeln an
+(Leitungsebene, Team, Zugriff des Autohändlers auf Fahrzeuge, Reservierungen,
+Bieter-Kontakte und Foto-Upload). Der alte Wert „manager" bleibt in der Datenbank
+stehen, hat aber keine Rechte mehr.

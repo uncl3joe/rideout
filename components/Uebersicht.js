@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { fmt, buildPeriods, roleBadgeClass, ROLE_LABEL, initials } from '@/lib/format';
 import Seg from '@/components/Seg';
+import { isLeitung } from '@/lib/roles';
 
 const TAX = 0.05;
 
 export default function Uebersicht({ role }) {
   // Kassen-Zahlen (Ausgaben/Reingewinn/Netto) und fremde Provisionen nur für die Leitungsebene.
-  const canMoney = ['manager', 'werkstattleitung', 'inhaber'].includes(role);
+  const canMoney = isLeitung(role);
   const [orders, setOrders] = useState(null);
   const [expenses, setExpenses] = useState([]);
   const [profiles, setProfiles] = useState([]);

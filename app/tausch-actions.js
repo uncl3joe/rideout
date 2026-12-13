@@ -1,7 +1,7 @@
 'use server';
 
 import { createAdminClient } from '@/lib/supabase/admin';
-import { requireLeitung } from '@/lib/guards';
+import { requireHandel } from '@/lib/guards';
 import { storagePathFromPublicUrl } from '@/lib/image-resize';
 
 const cap = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -58,7 +58,7 @@ async function removeStorageImage(admin, url) {
 }
 
 export async function deleteListing({ id }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };

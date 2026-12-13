@@ -167,6 +167,8 @@ table.tbl .pvc{color:var(--accent);font-weight:600}
 .badge.lei{color:var(--blue);background:var(--blue-soft);border-color:var(--blue-soft)}
 .badge.mec{color:var(--mut);background:var(--panel2)}
 .badge.pra{color:var(--faint);background:var(--panel2)}
+.badge.han{color:#ff8a2b;background:#2b1808;border-color:#3a2410}
+.badge.evt{color:#c9a2ff;background:#1f1530;border-color:#2c1e45}
 .rolesel{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 7px;font-size:12px}
 .vkin{width:96px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:6px 8px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
 .xdel{background:none;border:none;color:var(--faint);font-size:16px;line-height:1;padding:2px 4px}

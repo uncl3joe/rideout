@@ -2,8 +2,8 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { ROLES } from '@/lib/roles';
 
-const ROLES = ['praktikant', 'mechaniker', 'manager', 'werkstattleitung', 'inhaber'];
 const BAN_FOREVER = '876000h'; // ~100 Jahre = dauerhaft gesperrt
 
 // Prüft, dass der aufrufende Nutzer wirklich Inhaber ist (über seine Session).

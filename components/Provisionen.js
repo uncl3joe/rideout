@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { fmt, numf, buildPeriods, initials } from '@/lib/format';
 import { savePayout } from '@/app/manage-actions';
+import { isLeitung } from '@/lib/roles';
 
 export default function Provisionen({ role, myId }) {
   const canEdit = role === 'inhaber';
-  const seeAll = ['manager', 'werkstattleitung', 'inhaber'].includes(role);
+  const seeAll = isLeitung(role);
   const weeks = useMemo(() => buildPeriods('woche'), []);
   const [periodKey, setPeriodKey] = useState(() => weeks[0].key);
   const [orders, setOrders] = useState(null);

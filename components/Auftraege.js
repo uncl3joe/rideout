@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client';
 import { fmt, numf, buildPeriods, initials } from '@/lib/format';
 import { editOrder, deleteOrder } from '@/app/manage-actions';
 import Seg from '@/components/Seg';
+import { isLeitung } from '@/lib/roles';
 
 const timeOf = (ts) => {
   if (!ts) return '';
@@ -19,7 +20,7 @@ const timeOf = (ts) => {
 export default function Auftraege({ role }) {
   const canEdit = role === 'inhaber';
   // Gewinn-/Provisionsspalten nur für die Leitungsebene; Mechaniker sieht sie nicht.
-  const canMoney = ['manager', 'werkstattleitung', 'inhaber'].includes(role);
+  const canMoney = isLeitung(role);
   const [orders, setOrders] = useState(null);
   const [profiles, setProfiles] = useState([]);
   const [services, setServices] = useState([]);

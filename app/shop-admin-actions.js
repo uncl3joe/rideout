@@ -1,7 +1,7 @@
 'use server';
 
 import { createAdminClient } from '@/lib/supabase/admin';
-import { requireLeitung } from '@/lib/guards';
+import { requireHandel } from '@/lib/guards';
 import { postVehicleMessage } from '@/lib/shop-discord';
 import { sweepPings } from '@/lib/discord-pings';
 import { deleteReservationMessage } from '@/lib/reservation-discord';
@@ -51,7 +51,7 @@ async function clearReservations(admin, vehicleId) {
 // Fahrzeug-Status setzen. Wird es auf "verfügbar" oder "verkauft" gesetzt,
 // verschwinden die offenen Reservierungen samt Discord-Meldung automatisch.
 export async function setVehicleStatus({ vehicleId, status }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -72,7 +72,7 @@ export async function setVehicleStatus({ vehicleId, status }) {
 
 // Fahrzeug löschen (inkl. Discord-Meldung der Reservierung).
 export async function deleteVehicle({ vehicleId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -90,7 +90,7 @@ export async function deleteVehicle({ vehicleId }) {
 
 // Reservierung löschen (inkl. Discord-Meldung).
 export async function deleteReservation({ reservationId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -104,7 +104,7 @@ export async function deleteReservation({ reservationId }) {
 
 // Reservierung als erledigt markieren (Discord-Meldung ebenfalls entfernen).
 export async function markReservationHandled({ reservationId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -119,7 +119,7 @@ export async function markReservationHandled({ reservationId }) {
 // Nach dem Anlegen eines Fahrzeugs: öffentliche Benachrichtigung mit Ping an die
 // Fahrzeughandel-Rolle in den Fahrzeughandel-Channel.
 export async function announceNewVehicle({ vehicleId }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -132,7 +132,7 @@ export async function announceNewVehicle({ vehicleId }) {
 // Einmalige Bild-Optimierung: setzt die image_url einer Zeile auf das neue, kleinere
 // Bild und loescht das alte Original aus dem Speicher. Nur fuer vehicles/auctions.
 export async function replaceEntityImage({ table, id, newUrl, oldPath }) {
-  const chk = await requireLeitung();
+  const chk = await requireHandel();
   if (chk.error) return { ok: false, error: chk.error };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: 'Service-Schlüssel fehlt.' };
@@ -142,7 +142,8 @@ export async function replaceEntityImage({ table, id, newUrl, oldPath }) {
   const { error } = await admin.from(table).update({ image_url: newUrl }).eq('id', id);
   if (error) return { ok: false, error: error.message };
 
-  if (oldPath) {
+  // Nur Fahrzeug-/Auktionsbilder löschen, nie die Team-Fotos (Ordner avatars/).
+  if (oldPath && !String(oldPath).replace(/^\/+/, '').startsWith('avatars/')) {
     try {
       await admin.storage.from('vehicles').remove([oldPath]);
     } catch {

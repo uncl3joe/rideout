@@ -24,41 +24,30 @@ import DiscordAdmin from '@/components/DiscordAdmin';
 import Wartung from '@/components/Wartung';
 import RegelnDoc from '@/components/RegelnDoc';
 import { getRulesStatus, acceptRules } from '@/app/rules-actions';
+import { ROLE_LABEL, isTeam, isLeitung, isHandel, isInhaber, hasTerminal } from '@/lib/roles';
 
-const isTeam = (r) => ['mechaniker', 'manager', 'werkstattleitung', 'inhaber'].includes(r);
-const isLeitung = (r) => ['manager', 'werkstattleitung', 'inhaber'].includes(r);
-const isWL = (r) => ['werkstattleitung', 'inhaber'].includes(r);
-const isInhaber = (r) => r === 'inhaber';
-
+// Wer was sieht, steht zentral in lib/roles.js.
 const NAV = [
-  { v: 'terminal', t: 'Mein Terminal', ic: '🔧', grp: 'Arbeit', can: () => true },
+  { v: 'terminal', t: 'Mein Terminal', ic: '🔧', grp: 'Arbeit', can: hasTerminal },
   { v: 'regeln', t: 'Regeln', ic: '📋', grp: 'Arbeit', can: () => true },
   { v: 'uebersicht', t: 'Übersicht', ic: '📊', grp: 'Auswertung', can: isTeam },
   { v: 'auftraege', t: 'Aufträge', ic: '🧾', grp: 'Auswertung', can: isTeam },
   { v: 'statistik', t: 'Statistik', ic: '📈', grp: 'Auswertung', can: isTeam },
-  { v: 'mitarbeiter', t: 'Mitarbeiter', ic: '👥', grp: 'Auswertung', can: isWL },
+  { v: 'mitarbeiter', t: 'Mitarbeiter', ic: '👥', grp: 'Auswertung', can: isLeitung },
   { v: 'provisionen', t: 'Provisionen', ic: '💶', grp: 'Auswertung', can: isTeam },
   { v: 'kasse', t: 'Kassenstand', ic: '🏦', grp: 'Auswertung', can: isInhaber },
   { v: 'ausgaben', t: 'Ausgaben', ic: '💸', grp: 'Auswertung', can: isInhaber },
   { v: 'vertraege', t: 'Verträge', ic: '📄', grp: 'Geschäft', can: isLeitung },
-  { v: 'autohandel', t: 'Autohandel', ic: '🏎️', grp: 'Geschäft', can: isLeitung },
-  { v: 'auktion', t: 'Auktion', ic: '🔨', grp: 'Geschäft', can: isLeitung },
-  { v: 'bietercheck', t: 'Bieter-Check', ic: '🕵️', grp: 'Geschäft', can: isLeitung },
-  { v: 'tausch', t: 'Tauschbörse', ic: '🔁', grp: 'Geschäft', can: isLeitung },
+  { v: 'autohandel', t: 'Autohandel', ic: '🏎️', grp: 'Geschäft', can: isHandel },
+  { v: 'auktion', t: 'Auktion', ic: '🔨', grp: 'Geschäft', can: isHandel },
+  { v: 'bietercheck', t: 'Bieter-Check', ic: '🕵️', grp: 'Geschäft', can: isHandel },
+  { v: 'tausch', t: 'Tauschbörse', ic: '🔁', grp: 'Geschäft', can: isHandel },
   { v: 'teamseite', t: 'Team-Seite', ic: '🌐', grp: 'Geschäft', can: isLeitung },
   { v: 'katalog', t: 'Preise & Katalog', ic: '🏷️', grp: 'Admin', can: isInhaber },
   { v: 'abgleich', t: 'Abgleich', ic: '🔍', grp: 'Admin', can: isInhaber },
   { v: 'discord', t: 'Discord', ic: '🤖', grp: 'Admin', can: isInhaber },
   { v: 'wartung', t: 'Wartung', ic: '🧹', grp: 'Admin', can: isInhaber },
 ];
-
-const ROLE_LABEL = {
-  praktikant: 'Praktikant',
-  mechaniker: 'Mechaniker',
-  manager: 'Manager',
-  werkstattleitung: 'Werkstattleitung',
-  inhaber: 'Inhaber',
-};
 
 function initials(name) {
   return (
@@ -76,7 +65,10 @@ export default function Shell({ profile, services }) {
   const router = useRouter();
   const role = profile.role;
   const items = NAV.filter((n) => n.can(role));
-  const [view, setView] = useState('terminal');
+  // Startansicht: Mein Terminal, für den Autohändler der Autohandel.
+  const start = ['terminal', 'autohandel'].find((v) => items.some((n) => n.v === v)) || items[0]?.v;
+  const [picked, setView] = useState(start);
+  const view = items.some((n) => n.v === picked) ? picked : start;
   const [menuOpen, setMenuOpen] = useState(false);
   const [pwOpen, setPwOpen] = useState(false);
   const [pw1, setPw1] = useState('');
