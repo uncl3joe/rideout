@@ -1,4 +1,4 @@
-name: ROC Aufraeum-Job
+name: NOX Aufraeum-Job
 
 # Stoesst alle 15 Minuten den Aufraeum-Job an: abgelaufene 24h-Reservierungen
 # freigeben und faellige Auktionen beenden. Laeuft auf GitHub, unabhaengig vom
@@ -12,4 +12,4 @@ jobs:
       - name: Cron-Route anstossen
         run: |
           curl -fsS --max-time 30 -X POST \
-            "https://rideout-kappa.vercel.app/api/cron?key=${{ secrets.CRON_SECRET }}"
+            "https://nox-customs.vercel.app/api/cron?key=${{ secrets.CRON_SECRET }}"

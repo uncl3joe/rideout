@@ -15,7 +15,7 @@ jobs:
       - name: Warten bis die Version live ist, dann posten
         env:
           KEY: ${{ secrets.CRON_SECRET }}
-          SITE: https://rideout-kappa.vercel.app
+          SITE: https://nox-customs.vercel.app
         run: |
           node <<'SCRIPT'
           const fs = require('fs');

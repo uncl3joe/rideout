@@ -14,7 +14,7 @@ jobs:
       - name: Verlauf neu aufbauen
         env:
           KEY: ${{ secrets.CRON_SECRET }}
-          SITE: https://rideout-kappa.vercel.app
+          SITE: https://nox-customs.vercel.app
         run: |
           node <<'SCRIPT'
           const key = process.env.KEY;
